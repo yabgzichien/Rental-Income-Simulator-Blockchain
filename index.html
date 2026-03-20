@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLRA3B - Pure JS Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Rental Income Distribution (Pure JS)</h1>
+    <p class="subtitle">Kuala Lumpur Residency - Block A, Unit 3B &nbsp;|&nbsp; Cardano Blockchain Simulation</p>
+</header>
+
+<main>
+    <aside class="sidebar">
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="info-label">Day</span>
+                <span class="info-value" id="current-day">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Month</span>
+                <span class="info-value" id="current-month">0</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>1. Mint</h3>
+            <button id="btn-mint" onclick="doMint()">Mint 1,000 KLRA3B</button>
+        </div>
+
+        <div class="section">
+            <h3>2. Set Token Allocation</h3>
+            <p class="hint">Set how many KLRA3B each investor receives (total must be 1,000)</p>
+            <div class="alloc-grid">
+                <label>Alice</label>  <input id="alloc-Alice"   type="number" value="300" min="0" max="1000">
+                <label>Bob</label>    <input id="alloc-Bob"     type="number" value="400" min="0" max="1000">
+                <label>Charlie</label><input id="alloc-Charlie" type="number" value="200" min="0" max="1000">
+                <label>Diana</label>  <input id="alloc-Diana"   type="number" value="100" min="0" max="1000">
+            </div>
+            <div class="alloc-total">Total: <strong id="alloc-sum">1,000</strong> / 1,000</div>
+            <button id="btn-sell" onclick="doSell()" disabled>Sell KLRA3B to Investors</button>
+        </div>
+
+        <div class="section">
+            <h3>3. Lock / Unlock KLRA3B</h3>
+            <div class="form-row">
+                <select id="lock-name">
+                    <option value="Alice">Alice</option>
+                    <option value="Bob">Bob</option>
+                    <option value="Charlie">Charlie</option>
+                    <option value="Diana">Diana</option>
+                </select>
+                <input id="lock-amount" type="number" placeholder="Amt" min="1">
+                <button class="btn-sm btn-accent" onclick="doLock()">Lock</button>
+            </div>
+            <div class="form-row">
+                <select id="unlock-name">
+                    <option value="Alice">Alice</option>
+                    <option value="Bob">Bob</option>
+                    <option value="Charlie">Charlie</option>
+                    <option value="Diana">Diana</option>
+                </select>
+                <button class="btn-sm btn-outline" onclick="doUnlock()">Unlock All</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>4. Time & Distribution</h3>
+            <div class="form-row">
+                <input id="advance-days" type="number" value="30" min="1" max="365">
+                <button class="btn-sm btn-outline" onclick="doAdvance()">Advance Days</button>
+            </div>
+            <p class="hint">Rent distribution is now automatic when crossing monthly (30-day) boundaries.</p>
+        </div>
+
+        <div class="section section-last">
+            <button class="btn-danger" onclick="doReset()">Reset Simulation</button>
+        </div>
+    </aside>
+
+    <section class="content">
+        <h2>Balances</h2>
+        <div class="table-wrap">
+            <table id="balance-table">
+                <thead>
+                    <tr>
+                        <th class="col-name">Name</th>
+                        <th class="col-num">USDCx</th>
+                        <th class="col-num">KLRA3B (wallet)</th>
+                        <th class="col-num">KLRA3B (locked)</th>
+                        <th class="col-num">Days Held</th>
+                    </tr>
+                </thead>
+                <tbody id="balance-body"></tbody>
+            </table>
+        </div>
+
+        <div id="distribution-result" class="distribution-box" style="display:none">
+            <h3 id="dist-title"></h3>
+            <p id="dist-message"></p>
+            <p id="dist-formula" class="formula"></p>
+            <div class="table-wrap">
+                <table id="dist-table">
+                    <thead>
+                        <tr>
+                            <th class="col-name">Holder</th>
+                            <th>Calculation</th>
+                            <th class="col-num">Payout (USDCx)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dist-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2>Event Log</h2>
+        <div id="event-log" class="log-box"></div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
